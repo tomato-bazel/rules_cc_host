@@ -5,12 +5,10 @@ fastverk/aion repo (no AST/codegen drift).
 
 ## Status: v0.1.0
 
-A tiny module whose `MODULE.bazel` pins `toolchains_llvm 1.7.0` +
-`llvm_version = "18.1.8"` and registers `@llvm_toolchain//:all`. A
-`register_toolchains` call in a dependency module IS honored by the
-root build, so any consumer that `bazel_dep`s this module gets
-hermetic clang 18.1.8 as its host C++ toolchain. Extracted from
-polyglot's inline LLVM setup so the pin lives in exactly one place.
+The module pins `toolchains_llvm 1.7.0`. Its extension configures
+LLVM 18.1.8 through the pinned repository macro, and the module
+registers `@llvm_toolchain//:all` for downstream builds. The pin
+comes from Polyglot’s original inline LLVM setup.
 
 ## Install
 

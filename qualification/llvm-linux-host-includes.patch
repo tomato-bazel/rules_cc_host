@@ -1,0 +1,15 @@
+diff --git a/toolchain/internal/configure.bzl b/toolchain/internal/configure.bzl
+index e0ad59e..26c5db3 100644
+--- a/toolchain/internal/configure.bzl
++++ b/toolchain/internal/configure.bzl
+@@ -380,8 +380,9 @@ def _cc_toolchain_str(
+     if sysroot_path:
+         sysroot_prefix = "%sysroot%"
+     if target_os == "linux":
++        if sysroot_prefix:
++            cxx_builtin_include_directories.append(_join(sysroot_prefix, "/include"))
+         cxx_builtin_include_directories.extend([
+-            _join(sysroot_prefix, "/include"),
+             _join(sysroot_prefix, "/usr/include"),
+             _join(sysroot_prefix, "/usr/local/include"),
+         ])
