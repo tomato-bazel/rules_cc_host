@@ -64,6 +64,7 @@ jobs:
           build-args: //:MODULE.bazel
           test-args: //...
       - name: Build and run the downstream fixture with Roma
+        if: ${{ !cancelled() && steps.qualification.outputs.executable != '' }}
         shell: bash
         env:
           HOME: ${{ steps.environment.outputs.home }}
