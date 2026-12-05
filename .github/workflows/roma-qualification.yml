@@ -61,7 +61,7 @@ jobs:
           registries: |
             https://registry.tbzl.dev
             https://bcr.bazel.build
-          build-args: //:MODULE.bazel
+          build-args: //:module_manifest
           test-args: //...
       - name: Build and run the downstream fixture with Roma
         if: ${{ !cancelled() && steps.qualification.outputs.executable != '' }}
@@ -73,6 +73,7 @@ jobs:
           BAZEL_DO_NOT_DETECT_CPP_TOOLCHAIN: '1'
         run: |
           set -euo pipefail
+          bash qualification/pin-host-module.sh
           cd qualification
           state=$(mktemp -d "$RUNNER_TEMP/roma-host-cc.XXXXXX")
           "$ROMA" modules --resolve --include-builtin --out "$state" \
@@ -132,6 +133,7 @@ jobs:
           scratch=$(mktemp -d "$RUNNER_TEMP/bazel-qualification.XXXXXX")
           printf 'BAZEL_QUALIFICATION_ROOT=%s\n' "$scratch" >> "$GITHUB_ENV"
           bazel=(bazel --nosystem_rc --nohome_rc "--output_user_root=$scratch")
+          bash qualification/pin-host-module.sh
           cd qualification
           "${bazel[@]}" build --remote_cache= --remote_executor= --jobs=4 //:hello
           mkdir -p "$RUNNER_TEMP/bazel-evidence"

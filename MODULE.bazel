@@ -1,6 +1,12 @@
 # Hermetic host LLVM/clang toolchain — one pinned clang for every fastverk/aion repo (no AST/codegen drift).
-module(name = "rules_cc_host", version = "0.1.0")
+module(
+    name = "rules_cc_host",
+    version = "0.1.0",
+)
 
+bazel_dep(name = "bazel_skylib", version = "1.8.2")
+bazel_dep(name = "platforms", version = "1.0.0")
+bazel_dep(name = "rules_cc", version = "0.2.17")
 bazel_dep(name = "toolchains_llvm", version = "1.7.0")
 
 llvm = use_extension("//:llvm.bzl", "host_llvm")
