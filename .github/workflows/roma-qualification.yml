@@ -72,6 +72,7 @@ jobs:
           ROMA: ${{ steps.qualification.outputs.executable }}
           BAZEL_DO_NOT_DETECT_CPP_TOOLCHAIN: '1'
           ROMA_DEBUG: "1"
+          ROMA_REPOSITORY_INPUT_ROOTS: /usr/include:/usr/local/include
         run: |
           set -euo pipefail
           bash qualification/pin-host-module.sh

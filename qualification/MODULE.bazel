@@ -12,6 +12,7 @@ git_override(
     patches = [
         "//:llvm-module-version.patch",
         "//:llvm-declared-tool-symlinks.patch",
+        "//:llvm-linux-host-includes.patch",
     ],
     remote = "https://github.com/bazel-contrib/toolchains_llvm.git",
 )
