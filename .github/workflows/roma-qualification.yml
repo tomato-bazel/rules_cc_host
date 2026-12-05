@@ -71,6 +71,7 @@ jobs:
           PATH: ${{ steps.environment.outputs.path }}
           ROMA: ${{ steps.qualification.outputs.executable }}
           BAZEL_DO_NOT_DETECT_CPP_TOOLCHAIN: '1'
+          ROMA_DEBUG: "1"
         run: |
           set -euo pipefail
           bash qualification/pin-host-module.sh
