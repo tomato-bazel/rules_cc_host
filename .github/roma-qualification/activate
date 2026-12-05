@@ -3,3 +3,4 @@ Host LLVM same-commit Git override qualification
 Host LLVM toolchain resolution trace
 Host LLVM Linux repository and runtime qualification
 Resume Host LLVM after orphaned runner eviction
+Host LLVM declared symlink input qualification

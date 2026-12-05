@@ -4,3 +4,14 @@ bazel_dep(name = "rules_cc_host", version = "0.1.0")
 local_path_override(module_name = "rules_cc_host", path = "..")
 
 bazel_dep(name = "rules_cc", version = "0.2.17")
+
+git_override(
+    module_name = "toolchains_llvm",
+    commit = "576a587e4542733166ac1c3c4fb14c79c421332c",
+    patch_strip = 1,
+    patches = [
+        "//:llvm-module-version.patch",
+        "//:llvm-declared-tool-symlinks.patch",
+    ],
+    remote = "https://github.com/bazel-contrib/toolchains_llvm.git",
+)

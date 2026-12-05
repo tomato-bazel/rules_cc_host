@@ -1,0 +1,14 @@
+diff --git a/toolchain/internal/configure.bzl b/toolchain/internal/configure.bzl
+index e0ad59e..72b559f 100644
+--- a/toolchain/internal/configure.bzl
++++ b/toolchain/internal/configure.bzl
+@@ -129,7 +129,8 @@ def llvm_config_impl(rctx):
+         tools_path_prefix = "bin/"
+         tools = _toolchain_tools(os)
+         for tool_name, symlink_name in tools.items():
+-            rctx.symlink(llvm_dist_rel_path + "bin/" + tool_name, tools_path_prefix + symlink_name)
++            tool = llvm_dist_label.same_package_label("bin/" + tool_name)
++            rctx.symlink(tool, tools_path_prefix + symlink_name)
+         symlinked_tools_str = "".join([
+             "\n" + (" " * 8) + "\"" + tools_path_prefix + symlink_name + "\","
+             for symlink_name in tools.values()
