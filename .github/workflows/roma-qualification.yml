@@ -136,7 +136,18 @@ jobs:
           bazel=(bazel --nosystem_rc --nohome_rc "--output_user_root=$scratch")
           bash qualification/pin-host-module.sh
           cd qualification
-          "${bazel[@]}" build --remote_cache= --remote_executor= --jobs=4 //:hello
+          runtime=$(mktemp -d "$RUNNER_TEMP/llvm-runtime.XXXXXX")
+          package="$runtime/libtinfo5.deb"
+          curl --fail --silent --show-error --location \
+            https://deb.debian.org/debian/pool/main/n/ncurses/libtinfo5_6.4-4_amd64.deb \
+            --output "$package"
+          printf '%s  %s\n' dd347f794e651039e7b4c391f86c674fed7f415b3dca6b0937beb0d470f09c1a "$package" |
+            sha256sum --check
+          dpkg-deb -x "$package" "$runtime"
+          libdir="$runtime/lib/x86_64-linux-gnu"
+          test -r "$libdir/libtinfo.so.5"
+          "${bazel[@]}" build --remote_cache= --remote_executor= --jobs=4 --repository_cache= \
+            --action_env="LD_LIBRARY_PATH=$libdir" //:hello
           mkdir -p "$RUNNER_TEMP/bazel-evidence"
           ./bazel-bin/hello > "$RUNNER_TEMP/bazel-evidence/hello.stdout"
       - name: Capture bazel qualification evidence
