@@ -10,6 +10,6 @@ mirror the published bazel-registry entries.
   (`toolchains_llvm 1.7.0`, `llvm_version = "18.1.8"`) and registers
   `@llvm_toolchain//:all`.
 - Any consumer that `bazel_dep`s this module inherits clang 18.1.8 as
-  its host C++ toolchain, so every fastverk/aion repo shares ONE clang
+  its host C++ toolchain, so every fastverk/gnomon repo shares ONE clang
   version (no AST/codegen drift).
 - Extracted from polyglot's inline `MODULE.bazel` LLVM setup.

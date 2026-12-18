@@ -1,7 +1,7 @@
 # rules_cc_host
 
 Hermetic host LLVM/clang toolchain — one pinned clang for every
-fastverk/aion repo (no AST/codegen drift).
+fastverk/gnomon repo (no AST/codegen drift).
 
 ## Status: v0.1.0
 
