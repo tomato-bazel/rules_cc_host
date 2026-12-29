@@ -1,5 +1,8 @@
 # Hermetic host LLVM/clang toolchain — one pinned clang for every fastverk/gnomon repo (no AST/codegen drift).
-module(name = "rules_cc_host", version = "0.1.0")
+module(
+    name = "rules_cc_host",
+    version = "0.1.0",
+)
 
 bazel_dep(name = "toolchains_llvm", version = "1.7.0")
 
@@ -8,3 +11,6 @@ llvm.toolchain(llvm_version = "18.1.8")
 use_repo(llvm, "llvm_toolchain")
 
 register_toolchains("@llvm_toolchain//:all")
+
+# Dev-only: generates README.md and docs/.
+bazel_dep(name = "rules_readme", version = "0.0.5", dev_dependency = True)
