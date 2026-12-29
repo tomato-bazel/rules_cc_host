@@ -1,3 +1,4 @@
+<!-- Generated from //docs:README.md.tmpl. Edit that file, then: bazel run //docs:module_readme.write -->
 # rules_cc_host
 
 Hermetic host LLVM/clang toolchain — one pinned clang for every
@@ -14,23 +15,27 @@ polyglot's inline LLVM setup so the pin lives in exactly one place.
 
 ## Install
 
-`.bazelrc`:
+Add the registry to `.bazelrc`. Bazel asks registries in order, so keep it first:
 
 ```
-common --registry=https://registry.fastverk.com/
+common --registry=https://registry.tbzl.dev/
 common --registry=https://bcr.bazel.build/
+```
 
+Then in `MODULE.bazel`:
+
+```starlark
+bazel_dep(name = "rules_cc_host", version = "0.1.0")
+```
+
+`.bazelrc` also needs:
+
+```
 # Make bazel's gcc-autodetect (`local_config_cc`) a no-op stub instead
 # of failing in no-gcc environments (e.g. CI images). This is a
 # repo_env and therefore CANNOT be carried by a dependency module — each
 # consumer must add it to its own .bazelrc.
 common --repo_env=BAZEL_DO_NOT_DETECT_CPP_TOOLCHAIN=1
-```
-
-`MODULE.bazel`:
-
-```python
-bazel_dep(name = "rules_cc_host", version = "0.1.0")
 ```
 
 That's it. No extension wiring, no `use_repo` — this module already
